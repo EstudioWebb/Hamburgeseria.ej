@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BURGER HOUSE | Hamburguesas Artesanales</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #292929;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+            color: #ffb000;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #ffb000;
+        }
+
+        .nav-btn {
+            background: #ffb000;
+            color: #111;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, #090909 20%, rgba(9,9,9,.75), rgba(9,9,9,.25)),
+                url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=85");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: auto;
+            padding: 120px 25px 60px;
+        }
+
+        .small-title {
+            color: #ffb000;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(50px, 8vw, 95px);
+            line-height: .9;
+            max-width: 700px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: #ffb000;
+        }
+
+        .hero p {
+            margin-top: 25px;
+            max-width: 550px;
+            color: #ddd;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+            display: inline-block;
+        }
+
+        .btn-main {
+            background: #ffb000;
+            color: #111;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+            background: #ffc43d;
+        }
+
+        .btn-outline {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #111;
+        }
+
+        /* ================= SECTIONS ================= */
+
+        section {
+            padding: 100px 20px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            color: #ffb000;
+            font-size: 14px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin-top: 10px;
+        }
+
+        .section-title p {
+            color: #aaa;
+            margin-top: 12px;
+        }
+
+        /* ================= MENU ================= */
+
+        #menu {
+            background: #151515;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .burger-card {
+            background: #1d1d1d;
+            border: 1px solid #303030;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .burger-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffb000;
+        }
+
+        .burger-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .burger-info {
+            padding: 22px;
+        }
+
+        .burger-info h3 {
+            font-size: 22px;
+        }
+
+        .burger-info p {
+            color: #aaa;
+            margin: 10px 0;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .price {
+            color: #ffb000;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .order-btn {
+            margin-top: 15px;
+            width: 100%;
+            border: none;
+            padding: 12px;
+            background: #ffb000;
+            color: #111;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .order-btn:hover {
+            background: #ffc43d;
+        }
+
+        /* ================= PROMO ================= */
+
+        .promo {
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.8), rgba(0,0,0,.3)),
+                url("https://images.unsplash.com/photo-1550317138-10000687a72b?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+        }
+
+        .promo-content {
+            max-width: 600px;
+        }
+
+        .promo h2 {
+            font-size: 55px;
+            text-transform: uppercase;
+        }
+
+        .promo h2 span {
+            color: #ffb000;
+        }
+
+        .promo p {
+            color: #ddd;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .about h2 {
+            font-size: 45px;
+            margin: 15px 0;
+        }
+
+        .about h2 span {
+            color: #ffb000;
+        }
+
+        .about p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .feature {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .feature strong {
+            color: #ffb000;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .feature small {
+            color: #aaa;
+        }
+
+        /* ================= GALERIA ================= */
+
+        #galeria {
+            background: #151515;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: .3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        /* ================= TESTIMONIOS ================= */
+
+        .reviews {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .review {
+            background: #1c1c1c;
+            border: 1px solid #303030;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .stars {
+            color: #ffb000;
+            font-size: 20px;
+        }
+
+        .review p {
+            color: #ccc;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .review strong {
+            color: white;
+        }
+
+        /* ================= CONTACTO ================= */
+
+        #contacto {
+            background: #151515;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-box {
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #303030;
+        }
+
+        .contact-box h3 {
+            color: #ffb000;
+            margin-bottom: 20px;
+        }
+
+        .contact-box p {
+            color: #bbb;
+            margin: 12px 0;
+        }
+
+        .map {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 10px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #090909;
+            padding: 50px 20px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        footer h3 {
+            color: #ffb000;
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a {
+            color: #888;
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        footer a:hover {
+            color: #ffb000;
+        }
+
+        .copyright {
+            max-width: 1150px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #292929;
+            text-align: center;
+            color: #666;
+        }
+
+        /* ================= WHATSAPP ================= */
+
+        .whatsapp {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 58px;
+            height: 58px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 25px;
+            text-decoration: none;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(0,0,0,.4);
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reviews {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 70px 15px;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery img {
+                height: 160px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+    <nav>
+
+        <div class="logo">
+            🍔 BURGER<span>HOUSE</span>
+        </div>
+
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+
+        <a href="#menu" class="nav-btn">PEDIR AHORA</a>
+
+    </nav>
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            HAMBURGUESAS ARTESANALES
+        </div>
+
+        <h1>
+            EL SABOR<br>
+            <span>QUE MERECÉS</span>
+        </h1>
+
+        <p>
+            Carne 100% seleccionada, ingredientes frescos
+            y recetas hechas para los verdaderos amantes
+            de las hamburguesas.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#menu" class="btn btn-main">
+                🍔 VER MENÚ
+            </a>
+
+            <a href="#contacto" class="btn btn-outline">
+                📍 ENCONTRANOS
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MENU ================= -->
+
+<section id="menu">
+
+    <div class="container">
+
+        <div class="section-title">
+            <span>NUESTRO MENÚ</span>
+            <h2>LAS FAVORITAS</h2>
+            <p>Elegí tu próxima hamburguesa.</p>
+        </div>
+
+
+        <div class="menu-grid">
+
+
+            <div class="burger-card">
+
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80">
+
+                <div class="burger-info">
+
+                    <h3>Classic Burger</h3>
+
+                    <p>
+                        Carne, cheddar, lechuga,
+                        tomate, cebolla y nuestra salsa especial.
+                    </p>
+
+                    <div class="price">$8.500</div>
+
+                    <button class="order-btn"
+                    onclick="pedir('Classic Burger')">
+                        PEDIR
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="burger-card">
+
+                <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80">
+
+                <div class="burger-info">
+
+                    <h3>Double Cheese</h3>
+
+                    <p>
+                        Doble carne, doble cheddar,
+                        cebolla caramelizada y salsa BBQ.
+                    </p>
+
+                    <div class="price">$11.000</div>
+
+                    <button class="order-btn"
+                    onclick="pedir('Double Cheese')">
+                        PEDIR
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="burger-card">
+
+                <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=800&q=80">
+
+                <div class="burger-info">
+
+                    <h3>Bacon House</h3>
+
+                    <p>
+                        Carne premium, cheddar,
+                        bacon crocante y salsa BBQ.
+                    </p>
+
+                    <div class="price">$10.500</div>
+
+                    <button class="order-btn"
+                    onclick="pedir('Bacon House')">
+                        PEDIR
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="burger-card">
+
+                <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=800&q=80">
+
+                <div class="burger-info">
+
+                    <h3>BBQ Burger</h3>
+
+                    <p>
+                        Carne grillada, cheddar,
+                        cebolla crispy y BBQ casera.
+                    </p>
+
+                    <div class="price">$9.500</div>
+
+                    <button class="order-btn"
+                    onclick="pedir('BBQ Burger')">
+                        PEDIR
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="burger-card">
+
+                <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80">
+
+                <div class="burger-info">
+
+                    <h3>Spicy Burger</h3>
+
+                    <p>
+                        Carne, cheddar, jalapeños,
+                        cebolla y salsa picante.
+                    </p>
+
+                    <div class="price">$10.000</div>
+
+                    <button class="order-btn"
+                    onclick="pedir('Spicy Burger')">
+                        PEDIR
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="burger-card">
+
+                <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80">
+
+                <div class="burger-info">
+
+                    <h3>House Premium</h3>
+
+                    <p>
+                        Doble carne premium, cheddar,
+                        bacon, huevo y salsa House.
+                    </p>
+
+                    <div class="price">$13.000</div>
+
+                    <button class="order-btn"
+                    onclick="pedir('House Premium')">
+                        PEDIR
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROMO ================= -->
+
+<section class="promo">
+
+    <div class="container">
+
+        <div class="promo-content">
+
+            <div class="small-title">
+                PROMO DE LA SEMANA
+            </div>
+
+            <h2>
+                BURGER + <span>PAPAS</span>
+            </h2>
+
+            <p>
+                Tu hamburguesa favorita acompañada
+                de papas crocantes.
+            </p>
+
+            <a href="#menu" class="btn btn-main">
+                VER PROMOCIONES
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NOSOTROS ================= -->
+
+<section id="nosotros">
+
+    <div class="container">
+
+        <div class="about">
+
+            <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1000&q=80">
+
+            <div>
+
+                <div class="small-title">
+                    SOBRE NOSOTROS
+                </div>
+
+                <h2>
+                    HECHAS PARA<br>
+                    <span>DISFRUTAR</span>
+                </h2>
+
+                <p>
+                    En Burger House creemos que una buena
+                    hamburguesa comienza con ingredientes
+                    de calidad.
+                </p>
+
+                <p>
+                    Seleccionamos nuestra carne, preparamos
+                    nuestras salsas y cocinamos cada pedido
+                    en el momento.
+                </p>
+
+
+                <div class="features">
+
+                    <div class="feature">
+                        <strong>100%</strong>
+                        <small>Carne seleccionada</small>
+                    </div>
+
+                    <div class="feature">
+                        <strong>FRESCO</strong>
+                        <small>Ingredientes del día</small>
+                    </div>
+
+                    <div class="feature">
+                        <strong>ARTESANAL</strong>
+                        <small>Preparación casera</small>
+                    </div>
+
+                    <div class="feature">
+                        <strong>DELIVERY</strong>
+                        <small>Pedí desde tu casa</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= GALERIA ================= -->
+
+<section id="galeria">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>GALERÍA</span>
+
+            <h2>
+                NUESTROS MOMENTOS
+            </h2>
+
+        </div>
+
+
+        <div class="gallery">
+
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80">
+
+            <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?auto=format&fit=crop&w=700&q=80">
+
+            <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=700&q=80">
+
+            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RESEÑAS ================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>RESEÑAS</span>
+
+            <h2>
+                LO QUE DICEN NUESTROS CLIENTES
+            </h2>
+
+        </div>
+
+
+        <div class="reviews">
+
+
+            <div class="review">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "La hamburguesa estaba increíble.
+                    La carne y las papas fueron excelentes."
+                </p>
+
+                <strong>
+                    — Martín G.
+                </strong>
+
+            </div>
+
+
+            <div class="review">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "Muy buena atención y la comida
+                    llegó rápido. Volvería sin dudas."
+                </p>
+
+                <strong>
+                    — Lucas R.
+                </strong>
+
+            </div>
+
+
+            <div class="review">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    "De las mejores hamburguesas que
+                    probé. La Double Cheese es tremenda."
+                </p>
+
+                <strong>
+                    — Sofía M.
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACTO ================= -->
+
+<section id="contacto">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>CONTACTO</span>
+
+            <h2>
+                VENÍ A CONOCERNOS
+            </h2>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+            <div class="contact-box">
+
+                <h3>📍 UBICACIÓN</h3>
+
+                <p>
+                    Av. Principal 1234
+                </p>
+
+                <h3>📞 TELÉFONO</h3>
+
+                <p>
+                    +54 9 11 1234-5678
+                </p>
+
+                <h3>🕐 HORARIOS</h3>
+
+                <p>
+                    Lunes a Jueves: 19:00 - 00:00
+                </p>
+
+                <p>
+                    Viernes y Sábado: 19:00 - 01:00
+                </p>
+
+                <p>
+                    Domingo: 19:00 - 00:00
+                </p>
+
+            </div>
+
+
+            <iframe
+                class="map"
+                src="https://www.google.com/maps?q=Buenos+Aires+Argentina&output=embed">
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <div class="logo">
+                🍔 BURGERHOUSE
+            </div>
+
+            <p>
+                Hamburguesas artesanales,
+                hechas con pasión.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>ENLACES</h3>
+
+            <p>
+                <a href="#inicio">Inicio</a>
+            </p>
+
+            <p>
+                <a href="#menu">Menú</a>
+            </p>
+
+            <p>
+                <a href="#nosotros">Nosotros</a>
+            </p>
+
+            <p>
+                <a href="#galeria">Galería</a>
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>REDES</h3>
+
+            <p>
+                Instagram
+            </p>
+
+            <p>
+                Facebook
+            </p>
+
+            <p>
+                TikTok
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>CONTACTO</h3>
+
+            <p>
+                WhatsApp
+            </p>
+
+            <p>
+                +54 9 11 1234-5678
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 Burger House — Todos los derechos reservados.
+
+    </div>
+
+</footer>
+
+
+<!-- ================= WHATSAPP ================= -->
+
+<a
+    class="whatsapp"
+    href="https://wa.me/5491112345678"
+    target="_blank">
+
+    ☎
+
+</a>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function pedir(producto) {
+
+    const numero = "5491112345678";
+
+    const mensaje =
+        "Hola! Quiero pedir una " +
+        producto +
+        ". ¿Me pasan información?";
+
+    const url =
+        "https://wa.me/" +
+        numero +
+        "?text=" +
+        encodeURIComponent(mensaje);
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+              </html>
